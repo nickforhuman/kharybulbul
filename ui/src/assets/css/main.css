@@ -1,0 +1,134 @@
+@import "./base.css";
+
+@theme {
+  /* Luxury Light Mode Palette: Green, Gold & White */
+  --color-emerald-deep: #0b3328;
+  --color-emerald-primary: #0f4435;
+  --color-emerald-rich: #155946;
+  --color-emerald-soft: #e9f1ed;
+  --color-emerald-mist: #f3f7f5;
+
+  --color-gold-deep: #8b691f;
+  --color-gold: #b8923e;
+  --color-gold-light: #d7b86a;
+  --color-gold-pale: #f5eedb;
+  --color-gold-hairline: rgba(184, 147, 66, 0.28);
+
+  --color-ivory: #fbfbf8;
+  --color-alabaster: #f4f2ec;
+  --color-surface: #ffffff;
+  --color-ink: #102a22;
+  --color-ink-muted: #526860;
+  --color-danger: #9f2d34;
+
+  /* Typography */
+  --font-display: 'Noto Serif', Georgia, serif;
+  --font-script: 'Great Vibes', 'Noto Serif', cursive;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Elevation */
+  --shadow-luxury: 0 24px 60px -20px rgba(11, 51, 40, 0.16), 0 8px 24px -12px rgba(11, 51, 40, 0.08);
+  --shadow-gold: 0 12px 28px -10px rgba(184, 147, 66, 0.35);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Subtle gold foil shimmer for luxury headings and borders */
+.gold-text-gradient {
+  background: linear-gradient(115deg, #8b691f 0%, #c8a24b 35%, #e5cb84 52%, #a88231 75%, #8b691f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-foil-bg {
+  background: linear-gradient(135deg, #9c7726 0%, #cfa953 45%, #e4ca82 55%, #b28a34 100%);
+}
+
+.emerald-luxury-bg {
+  background: linear-gradient(145deg, #0b3328 0%, #124c3c 55%, #0d3a2e 100%);
+}
+
+/* Decorative subtle studio paper backdrop */
+.studio-backdrop {
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 42%, #ffffff 0%, #f6f4ee 58%, #ede9df 100%);
+}
+
+/* Animated slide page transitions */
+.page-slide-next-enter-active,
+.page-slide-next-leave-active,
+.page-slide-prev-enter-active,
+.page-slide-prev-leave-active {
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.page-slide-next-enter-from {
+  opacity: 0;
+  transform: translate3d(8%, 0, 0);
+}
+
+.page-slide-next-leave-to {
+  opacity: 0;
+  transform: translate3d(-6%, 0, 0) scale(0.985);
+}
+
+.page-slide-prev-enter-from {
+  opacity: 0;
+  transform: translate3d(-8%, 0, 0);
+}
+
+.page-slide-prev-leave-to {
+  opacity: 0;
+  transform: translate3d(6%, 0, 0) scale(0.985);
+}
+
+/* Equalizer animation for music player */
+@keyframes equalizerBounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: equalizerBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.18s;
+  animation-duration: 0.72s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.34s;
+  animation-duration: 1.05s;
+}
+
+.eq-bar:nth-child(4) {
+  animation-delay: 0.12s;
+  animation-duration: 0.82s;
+}
+
+/* Embossed sheen sweep on lid */
+@keyframes subtleSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
