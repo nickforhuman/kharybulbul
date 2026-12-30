@@ -99,9 +99,11 @@ export interface LidCoverOption {
   isActive?: boolean
 }
 
-export type ChocolateRenderMode = 'auto' | 'png-cutout' | 'dome'
+export type ChocolateRenderMode = 'auto' | 'auto-3d' | 'png-cutout' | 'dome'
 export type ChocolateShape = 'truffle' | 'rocher' | 'ganache'
 export type ChocolateFinish = 'matte' | 'glossy' | 'nutty'
+export type ChocolateBgRemoval = 'auto' | 'none' | 'dark' | 'light'
+export type ChocolateBaseShape = 'auto' | 'rounded-square' | 'circle' | 'oval'
 
 export interface ChocolateOption {
   id: string
@@ -110,11 +112,11 @@ export interface ChocolateOption {
   category: 'dark' | 'milk' | 'white' | 'nut' | 'fruit'
   weightGrams: number
   price: number
-  /** Image URL or base64 data URL (PNG with transparent background recommended from Admin Panel) */
+  /** Image URL or base64 data URL (PNG, JPG or WebP — auto-converted to 3D model) */
   imageUrl: string
   /** Original/stored image format */
   imageFormat?: 'png' | 'jpg' | 'webp'
-  /** Whether the PNG image contains transparent background pixels */
+  /** Whether the image contains transparent background pixels */
   hasTransparency?: boolean
   /** How the chocolate renders inside the 3D box & 2D cards */
   renderMode?: ChocolateRenderMode
@@ -122,9 +124,19 @@ export interface ChocolateOption {
   shape?: ChocolateShape
   /** Surface specular/roughness profile in 3D */
   finish?: ChocolateFinish
-  /** Relative 3D thickness (0.2–0.9) for transparent PNG cutout chocolates */
+  /** Relative 3D thickness (0.2–0.9) for auto-3D & PNG cutout chocolates */
   thickness?: number
-  /** Optional CSS/canvas zoom scale (defaults to 1.0 for PNG cutouts, 1.38 for studio JPGs) */
+  /** Surface relief strength (0–1) extracted from image luminance in `auto-3d` mode */
+  reliefStrength?: number
+  /** Edge roundness/bevel factor (0.1–1) in `auto-3d` mode */
+  bevel?: number
+  /** Background removal strategy for opaque studio images in `auto-3d` mode */
+  bgRemoval?: ChocolateBgRemoval
+  /** Color distance threshold (12–110) for edge-connected background removal */
+  bgThreshold?: number
+  /** Mold base silhouette override in `auto-3d` mode */
+  baseShape?: ChocolateBaseShape
+  /** Optional CSS/canvas zoom scale (defaults to 1.0 for PNG/auto-3d, 1.38 for studio JPG domes) */
   imageScale?: number
   /** Optional subtle photographic grade for demo catalog variants */
   imageFilter?: string

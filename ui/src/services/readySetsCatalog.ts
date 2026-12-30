@@ -12,8 +12,8 @@ import type { ReadyBoxSet } from '@/types/box'
 const DB_NAME = 'kharybulbul-admin-db'
 const DB_VERSION = 1
 const STORE_NAME = 'catalog'
-const READY_SETS_KEY = 'ready-box-sets'
-const FALLBACK_STORAGE_KEY = 'kharybulbul-ready-sets-v1'
+const READY_SETS_KEY = 'ready-box-sets-v2'
+const FALLBACK_STORAGE_KEY = 'kharybulbul-ready-sets-v2'
 
 export const MAX_SET_IMAGE_SIZE_BYTES = 8 * 1024 * 1024 // 8 MB
 export const MAX_SET_IMAGE_DIMENSION_PX = 1024

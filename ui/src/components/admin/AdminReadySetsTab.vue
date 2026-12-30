@@ -807,14 +807,14 @@ const previewComparePrice = computed(() => {
               @click="addChocolateToSet(ch.id)"
             >
               <div
-                class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden border border-gold/20 bg-alabaster"
-                :class="isPngCutoutChocolate(ch) ? 'rounded-lg p-0.5' : 'rounded-full'"
+                class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gold/20 bg-alabaster"
+                :class="isPngCutoutChocolate(ch) ? 'p-0.5' : ''"
               >
                 <img
                   :src="ch.imageUrl"
                   :alt="ch.name"
                   class="h-full w-full"
-                  :class="isPngCutoutChocolate(ch) ? 'object-contain' : 'rounded-full object-cover'"
+                  :class="isPngCutoutChocolate(ch) ? 'object-contain' : 'object-cover'"
                   :style="{ filter: ch.imageFilter ?? 'none' }"
                 />
               </div>

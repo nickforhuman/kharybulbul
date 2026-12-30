@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { Eraser, Plus, Settings2, Shuffle, Sparkles } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
-import { isPngCutoutChocolate } from '@/services/chocolateCatalog'
+import { isAuto3dChocolate, isPngCutoutChocolate } from '@/services/chocolateCatalog'
 import { useBoxStore } from '@/stores/boxStore'
 import { formatAzn } from '@/utils/formatOrder'
 
@@ -73,10 +73,10 @@ function countInBox(chocolateId: string): number {
         <RouterLink
           to="/admin"
           class="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-ivory px-2.5 py-1.5 text-[10px] font-semibold text-gold-deep transition hover:border-gold hover:bg-gold-pale/45"
-          title="Admin paneldən PNG şokolad əlavə et"
+          title="Admin paneldən şokolad əlavə et (avtomatik 3D)"
         >
           <Settings2 class="h-3 w-3" />
-          <span>PNG Əlavə Et</span>
+          <span>3D Əlavə Et</span>
         </RouterLink>
       </div>
     </div>
@@ -88,7 +88,7 @@ function countInBox(chocolateId: string): number {
     >
       <p class="text-xs font-semibold text-emerald-deep">Aktiv şokolad seçənəyi yoxdur</p>
       <p class="mt-1 text-[11px] text-ink-muted">
-        Admin paneldən PNG formatında yeni şokolad əlavə edin.
+        Admin paneldən yeni şokolad şəkli əlavə edin — avtomatik 3D model yaradılacaq.
       </p>
       <RouterLink
         to="/admin"
@@ -111,7 +111,7 @@ function countInBox(chocolateId: string): number {
         "
         @click="boxStore.activeChocolateBrushId = ch.id"
       >
-        <!-- Transparent PNG cutout preview (unclipped) vs studio circular macro JPG -->
+        <!-- Transparent PNG cutout preview (unclipped) vs studio asset photo -->
         <div
           v-if="isPngCutoutChocolate(ch)"
           class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border p-1 transition-transform duration-300 group-hover:scale-105"
@@ -131,7 +131,14 @@ function countInBox(chocolateId: string): number {
             }"
           />
           <span
+            v-if="isAuto3dChocolate(ch)"
             class="absolute -top-1 -left-1 rounded bg-emerald-deep px-1 py-0.5 text-[7px] font-bold tracking-wider text-gold-light uppercase"
+          >
+            3D
+          </span>
+          <span
+            v-else
+            class="absolute -top-1 -left-1 rounded bg-emerald-primary px-1 py-0.5 text-[7px] font-bold tracking-wider text-white uppercase"
           >
             PNG
           </span>
@@ -139,7 +146,7 @@ function countInBox(chocolateId: string): number {
 
         <div
           v-else
-          class="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 shadow-md transition-transform duration-300 group-hover:scale-105"
+          class="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border shadow-md transition-transform duration-300 group-hover:scale-105"
           :class="
             boxStore.activeChocolateBrushId === ch.id ? 'border-gold' : 'border-gold/25'
           "
@@ -147,12 +154,18 @@ function countInBox(chocolateId: string): number {
           <img
             :src="ch.imageUrl"
             :alt="ch.name"
-            class="h-full w-full rounded-full object-cover"
+            class="h-full w-full object-cover"
             :style="{
-              transform: `scale(${ch.imageScale ?? 1.38})`,
+              transform: `scale(${ch.imageScale ?? 1})`,
               filter: ch.imageFilter ?? 'none',
             }"
           />
+          <span
+            v-if="isAuto3dChocolate(ch)"
+            class="absolute top-1 left-1 rounded bg-emerald-deep/90 px-1 py-0.5 text-[7px] font-bold tracking-wider text-gold-light uppercase"
+          >
+            3D
+          </span>
         </div>
 
         <div class="min-w-0 flex-1 space-y-0.5">

@@ -269,16 +269,16 @@ function handleSlotPress(index: number) {
               </div>
               <div
                 v-else
-                class="relative overflow-hidden rounded-full border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
+                class="relative overflow-hidden rounded-lg border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
                 :class="chocolateSizeClass"
                 style="box-shadow: 0 5px 10px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.25)"
               >
                 <img
                   :src="boxStore.getChocolateBySlot(idx - 1)!.imageUrl"
                   :alt="boxStore.getChocolateBySlot(idx - 1)!.name"
-                  class="h-full w-full rounded-full object-cover"
+                  class="h-full w-full object-cover"
                   :style="{
-                    transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1.38})`,
+                    transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1})`,
                     filter: boxStore.getChocolateBySlot(idx - 1)!.imageFilter ?? 'none',
                   }"
                 />
@@ -386,16 +386,16 @@ function handleSlotPress(index: number) {
             </div>
             <div
               v-else
-              class="relative overflow-hidden rounded-full border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
+              class="relative overflow-hidden rounded-lg border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
               :class="chocolateSizeClass"
               style="box-shadow: 0 6px 12px rgba(0,0,0,0.48)"
             >
               <img
                 :src="boxStore.getChocolateBySlot(idx - 1)!.imageUrl"
                 :alt="boxStore.getChocolateBySlot(idx - 1)!.name"
-                class="h-full w-full rounded-full object-cover"
+                class="h-full w-full object-cover"
                 :style="{
-                  transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1.38})`,
+                  transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1})`,
                   filter: boxStore.getChocolateBySlot(idx - 1)!.imageFilter ?? 'none',
                 }"
               />
@@ -497,16 +497,16 @@ function handleSlotPress(index: number) {
             </div>
             <div
               v-else
-              class="relative overflow-hidden rounded-full border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
+              class="relative overflow-hidden rounded-lg border border-gold-pale/60 transition-transform duration-300 group-hover:scale-105"
               :class="chocolateSizeClass"
               style="box-shadow: 0 6px 12px rgba(0,0,0,0.48)"
             >
               <img
                 :src="boxStore.getChocolateBySlot(idx - 1)!.imageUrl"
                 :alt="boxStore.getChocolateBySlot(idx - 1)!.name"
-                class="h-full w-full rounded-full object-cover"
+                class="h-full w-full object-cover"
                 :style="{
-                  transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1.38})`,
+                  transform: `scale(${boxStore.getChocolateBySlot(idx - 1)!.imageScale ?? 1})`,
                   filter: boxStore.getChocolateBySlot(idx - 1)!.imageFilter ?? 'none',
                 }"
               />

@@ -9,8 +9,10 @@ import type {
 } from '@/types/box'
 import {
   getChocolateVisualKey,
+  isAuto3dChocolate,
   isPngCutoutChocolate,
 } from '@/services/chocolateCatalog'
+import { buildGenerated3dChocolate } from './chocolate3dGenerator'
 import {
   createChestArtworkTexture,
   createChestInnerLidTexture,
@@ -169,7 +171,35 @@ async function createChocolatePiece(
 ): Promise<THREE.Group> {
   const group = new THREE.Group()
 
-  // Transparent PNG cutout mode (ideal for chocolates uploaded from Admin Panel!)
+  // Automatic Image-to-3D volumetric model mode (default for all assets & admin uploads!)
+  if (isAuto3dChocolate(chocolate)) {
+    const heightFactor = Math.max(0.22, Math.min(0.85, chocolate.thickness ?? 0.54))
+    const { group: generatedGroup } = await buildGenerated3dChocolate(
+      chocolate,
+      slotRadius * (withCup ? 0.94 : 0.98),
+    )
+
+    if (withCup) {
+      const cupHeight = Math.max(slotRadius * 0.28, slotRadius * heightFactor * 0.5)
+      const cupGeo = createPleatedCupGeometry(
+        slotRadius * 0.9,
+        slotRadius * 0.7,
+        cupHeight,
+      )
+      const cupMesh = new THREE.Mesh(cupGeo, cupMat)
+      cupMesh.position.y = cupHeight / 2 + 0.002
+      cupMesh.castShadow = true
+      cupMesh.receiveShadow = true
+      group.add(cupMesh)
+    }
+
+    generatedGroup.position.y = withCup ? 0.032 : 0.01
+    // Subtle natural angle variation feels hand-placed in the gift box
+    group.add(generatedGroup)
+    return group
+  }
+
+  // Transparent PNG cutout mode (stacked extruded layers)
   const wantsPng =
     chocolate.renderMode === 'png-cutout' ||
     (chocolate.renderMode !== 'dome' && isPngCutoutChocolate(chocolate))
@@ -267,7 +297,9 @@ function disposeHierarchy(root: THREE.Object3D) {
   const materials = new Set<THREE.Material>()
   root.traverse((obj) => {
     if (obj instanceof THREE.Mesh) {
-      if (obj.geometry) geometries.add(obj.geometry)
+      if (obj.geometry && !obj.geometry.userData?.sharedChocolate) {
+        geometries.add(obj.geometry)
+      }
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material]
       mats.forEach((m) => {
         if (!m.userData?.sharedChocolate) materials.add(m)
@@ -1178,12 +1210,18 @@ async function syncSlotsList(
         return
       }
 
-      // Clear previous piece (dispose only geometries; cached materials are reused)
+      // Clear previous piece (dispose only non-shared geometries; cached assets are reused)
       if (slot.chocolateMesh) {
         slot.anchor.remove(slot.chocolateMesh)
         const disposedGeos = new Set<THREE.BufferGeometry>()
         slot.chocolateMesh.traverse((obj) => {
-          if (obj instanceof THREE.Mesh && obj.geometry) disposedGeos.add(obj.geometry)
+          if (
+            obj instanceof THREE.Mesh &&
+            obj.geometry &&
+            !obj.geometry.userData?.sharedChocolate
+          ) {
+            disposedGeos.add(obj.geometry)
+          }
         })
         disposedGeos.forEach((g) => g.dispose())
         slot.chocolateMesh = null
@@ -1198,7 +1236,13 @@ async function syncSlotsList(
         // Stale async resolution guard
         const disposedGeos = new Set<THREE.BufferGeometry>()
         piece.traverse((obj) => {
-          if (obj instanceof THREE.Mesh && obj.geometry) disposedGeos.add(obj.geometry)
+          if (
+            obj instanceof THREE.Mesh &&
+            obj.geometry &&
+            !obj.geometry.userData?.sharedChocolate
+          ) {
+            disposedGeos.add(obj.geometry)
+          }
         })
         disposedGeos.forEach((g) => g.dispose())
         return
